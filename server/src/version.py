@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 # Version from git tags (updated during build)
-__version__ = "6.13.3"
+__version__ = "6.14.0"
 
 
 def get_version_from_git() -> str:
