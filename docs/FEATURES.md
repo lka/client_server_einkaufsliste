@@ -17,6 +17,10 @@
     - Automatisches Löschen von SessionStorage und Browser-History beim Logout
   - **Token-Expiry-Information**: Server sendet `expires_in` (Sekunden) bei Login-Response
   - **Sicheres Logout**: Löscht Token, SessionStorage und Browser-History
+- ✅ **Menge in der Einkaufsliste ändern**: Klick auf einen Artikel macht die Menge als Freitext editierbar (Inline-Eingabe)
+  - Enter oder Fokusverlust speichert, Escape bricht ab; leere Eingabe entfernt die Menge
+  - Server: `PATCH /api/items/{id}/menge` speichert und sendet `item:updated` per WebSocket an alle Clients
+  - Hinweis: Bei Artikeln aus dem Wochenplan kann eine manuelle Menge bei der nächsten Neuberechnung überschrieben werden
 - ✅ **Multi-Store-Management**: Organisation nach Geschäften und Abteilungen
   - 3 vorkonfigurierte Geschäfte: Rewe, Edeka, Kaufland
   - Je 9 Abteilungen pro Geschäft (z.B. "Obst & Gemüse", "Backwaren", "Milchprodukte")

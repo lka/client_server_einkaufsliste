@@ -17,5 +17,6 @@ export {
   deleteItem,
   deleteItemsBeforeDate,
   convertItemToProduct,
-  updateItemShoppingDate
+  updateItemShoppingDate,
+  updateItemMenge
 } from './items-api/index.js';

@@ -41,3 +41,34 @@ export async function updateItemShoppingDate(
     return null;
   }
 }
+
+/**
+ * Change the quantity (free text) of an item.
+ * The server broadcasts the change to all other clients via WebSocket.
+ */
+export async function updateItemMenge(id: string, menge: string): Promise<Item | null> {
+  const tokenRefreshed = await ensureFreshToken();
+  if (!tokenRefreshed) {
+    return null;
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/${id}/menge`, {
+      method: 'PATCH',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ menge }),
+    });
+    if (res.status === 401) {
+      handleUnauthorized();
+      return null;
+    }
+    if (!res.ok) {
+      console.error('Failed to update item quantity:', res.statusText);
+      return null;
+    }
+    return await res.json();
+  } catch (error) {
+    console.error('Error updating item quantity:', error);
+    return null;
+  }
+}

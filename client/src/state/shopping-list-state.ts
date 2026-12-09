@@ -10,6 +10,7 @@ import {
   addItem as apiAddItem,
   deleteItem as apiDeleteItem,
   updateItemShoppingDate as apiUpdateItemShoppingDate,
+  updateItemMenge as apiUpdateItemMenge,
 } from '../data/api.js';
 import * as websocket from '../data/websocket.js';
 import { onWeekplanDeltasUpdated } from '../data/websocket/subscriptions.js';
@@ -276,6 +277,30 @@ class ShoppingListState {
       return false;
     } finally {
       this.loading = false;
+    }
+  }
+
+  /**
+   * Change the quantity of an item via API and update state.
+   * The server broadcasts item:updated to all other clients.
+   */
+  async updateItemMenge(id: string, menge: string): Promise<boolean> {
+    try {
+      const updated = await apiUpdateItemMenge(id, menge);
+      if (!updated) {
+        return false;
+      }
+      const index = this.items.findIndex(item => item.id === id);
+      if (index !== -1) {
+        this.items[index] = updated;
+      } else {
+        this.items.push(updated);
+      }
+      this.notifyListeners();
+      return true;
+    } catch (error) {
+      console.error('Error updating item quantity in state:', error);
+      return false;
     }
   }
 

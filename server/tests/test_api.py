@@ -918,3 +918,39 @@ def test_case_insensitive_item_matching():
 
     # Cleanup
     client.delete(f"/api/items/{first_id}", headers=headers)
+
+
+def test_update_item_menge():
+    """PATCH /items/{id}/menge changes the free-text quantity."""
+    token = get_auth_token()
+    headers = {"Authorization": f"Bearer {token}"}
+
+    r = client.post(
+        "/api/items", json={"name": "Butter", "menge": "1"}, headers=headers
+    )
+    assert r.status_code == 201
+    item_id = r.json()["id"]
+
+    r = client.patch(
+        f"/api/items/{item_id}/menge", json={"menge": "2 Päckchen"}, headers=headers
+    )
+    assert r.status_code == 200
+    assert r.json()["menge"] == "2 Päckchen"
+
+    r = client.get("/api/items", headers=headers)
+    assert next(it for it in r.json() if it["id"] == item_id)["menge"] == "2 Päckchen"
+
+    # Empty string clears the quantity
+    r = client.patch(
+        f"/api/items/{item_id}/menge", json={"menge": "  "}, headers=headers
+    )
+    assert r.status_code == 200
+    assert r.json()["menge"] is None
+
+    # Unknown item
+    r = client.patch(
+        "/api/items/does-not-exist/menge", json={"menge": "1"}, headers=headers
+    )
+    assert r.status_code == 404
+
+    client.delete(f"/api/items/{item_id}", headers=headers)

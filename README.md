@@ -70,6 +70,11 @@ Nach dem Login können Sie die Einkaufsliste verwenden:
    - Wählen Sie eine Abteilung aus dem Dialog
    - Das Produkt wird automatisch dem Katalog hinzugefügt
 8. **Falsche Zuordnung**: Produkte, die falsch zugeordnet werden, können im Produkte-Katalog korrigiert werden.
+9. **Menge ändern**: Klicken Sie auf einen Artikel in der Liste, um die Menge direkt zu bearbeiten
+   - Die Menge ist Freitext (z.B. "2", "500 g", "2 Bund")
+   - Enter oder Klick außerhalb speichert, Escape bricht ab; eine leere Eingabe entfernt die Menge
+   - Die Änderung erscheint sofort bei allen anderen verbundenen Clients
+   - Hinweis: Bei Zutaten aus dem Wochenplan kann eine manuell geänderte Menge bei der nächsten Neuberechnung überschrieben werden
 
 ### Rezepte verwenden
 

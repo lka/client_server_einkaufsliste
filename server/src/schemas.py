@@ -63,6 +63,12 @@ class ConvertItemRequest(BaseModel):
     department_id: int
 
 
+class UpdateItemMengeRequest(BaseModel):
+    """Schema for changing the quantity (free text) of an item."""
+
+    menge: str
+
+
 class UpdateItemShoppingDateRequest(BaseModel):
     """Schema for moving an item to a different shopping date."""
 

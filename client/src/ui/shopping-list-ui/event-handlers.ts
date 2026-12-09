@@ -11,6 +11,7 @@ import {
   deleteItem,
   moveItem,
 } from '../shopping-list/index.js';
+import { startMengeEdit } from '../shopping-list/menge-editor.js';
 import { getShoppingDatePicker } from './date-picker-manager.js';
 import type { StoreManager } from '../shopping-list/index.js';
 
@@ -102,6 +103,15 @@ export function setupItemListHandlers(
         }
         // UI updates automatically via state subscription on success
       }
+    }
+
+    // Click on item label: edit quantity inline
+    if (target.classList.contains('item-label')) {
+      const itemId = target.dataset.itemId;
+      if (itemId) {
+        startMengeEdit(target, itemId);
+      }
+      return;
     }
 
     // Check if the clicked element is the move button

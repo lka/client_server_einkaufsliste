@@ -216,6 +216,8 @@ main{
 .list .muted{color:var(--muted);font-size:.9rem}
 .removeBtn,.moveBtn{background:transparent;border:none;font-size:1.2rem;cursor:pointer;opacity:.7;transition:opacity .2s}
 .removeBtn:hover,.moveBtn:hover{opacity:1}
+.item-label{cursor:pointer}
+.menge-edit-input{flex:1;min-width:0;font:inherit;padding:.15rem .4rem;border:1px solid #888;border-radius:4px}
 
 /* Department Grouping - Grid Layout (flowing, space-efficient) */
 #items{

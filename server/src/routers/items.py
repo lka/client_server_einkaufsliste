@@ -27,6 +27,7 @@ from ..auth import get_current_user
 from ..schemas import (
     ItemWithDepartment,
     ConvertItemRequest,
+    UpdateItemMengeRequest,
     UpdateItemShoppingDateRequest,
 )
 from ..utils import find_similar_item, merge_quantities, normalize_name
@@ -659,6 +660,44 @@ async def move_item(
             session.commit()
             session.refresh(item)
             enriched = _enrich_with_department(session, item)
+
+        await _broadcast_item_updated(enriched)
+
+        return enriched
+
+
+@router.patch("/{item_id}/menge", response_model=ItemWithDepartment)
+async def update_item_menge(
+    item_id: str,
+    request: UpdateItemMengeRequest,
+    current_user: str = Depends(get_current_user),
+):
+    """Change the quantity (free text) of an item and broadcast the update.
+
+    An empty quantity is allowed and clears the quantity.
+
+    Args:
+        item_id: Item ID
+        request: Contains the new menge
+        current_user: Current authenticated username from JWT
+
+    Returns:
+        The updated item with department information.
+    """
+    with get_session() as session:
+        user = session.exec(select(User).where(User.username == current_user)).first()
+        if not user:
+            raise HTTPException(status_code=404, detail="User not found")
+
+        item = session.get(Item, item_id)
+        if not item:
+            raise HTTPException(status_code=404, detail="Item not found")
+
+        item.menge = request.menge.strip() or None
+        session.add(item)
+        session.commit()
+        session.refresh(item)
+        enriched = _enrich_with_department(session, item)
 
         await _broadcast_item_updated(enriched)
 

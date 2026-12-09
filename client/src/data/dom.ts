@@ -111,6 +111,9 @@ export function createItemElement(item: Item, isInSonstiges: boolean = false): H
   const li = document.createElement('li');
 
   const span = document.createElement('span');
+  span.className = 'item-label';
+  span.dataset.itemId = item.id;
+  span.setAttribute('title', 'Klicken, um die Menge zu ändern');
   span.textContent = item.name;
   if (item.menge) {
     span.textContent += ` (${item.menge})`;
